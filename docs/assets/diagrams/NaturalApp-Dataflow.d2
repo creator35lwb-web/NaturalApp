@@ -1,0 +1,9 @@
+direction: right
+
+'User' -> 'Natural Language Interface': 'Describes app'
+'Natural Language Interface' -> 'On-Device SLM Engine': 'Text/Voice Input'
+'On-Device SLM Engine' -> 'UI Grammar System (DSL)': 'Generates Grammar'
+'UI Grammar System (DSL)' -> 'Code Generation Pipeline': 'Structured Spec'
+'Code Generation Pipeline' -> 'VerifiMind-PEAS Safety Layer': 'Generated Code'
+'VerifiMind-PEAS Safety Layer' -> 'App Container Runtime': 'Validated APK'
+'App Container Runtime' -> 'Generated App': 'Runs'

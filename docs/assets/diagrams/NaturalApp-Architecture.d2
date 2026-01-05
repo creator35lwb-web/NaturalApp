@@ -1,0 +1,58 @@
+direction: down
+
+'Natural Language Interface': {
+  shape: sequence_diagram
+  'User': -> 'NaturalApp UI': "Describes app idea"
+}
+
+'On-Device SLM Engine': {
+  shape: class
+  'Gemma 3 1B': 'General Reasoning'
+  'FunctionGemma 270m-it': 'Function Calling'
+}
+
+'UI Grammar System (DSL)': {
+  shape: code
+  content: |
+    app(...) {
+      screen(...) {
+        layout(...) { ... }
+      }
+      logic { ... }
+    }
+}
+
+'Code Generation Pipeline': {
+  shape: sequence_diagram
+  'Parser': -> 'Template Selector': 'AST'
+  'Template Selector' -> 'Code Assembler': 'Templates'
+  'Code Assembler' -> 'Output': 'Android Project'
+}
+
+'VerifiMind-PEAS Safety Layer': {
+  shape: class
+  'X-Agent': 'Innovation Validation'
+  'Z-Agent': 'Ethical Validation (VETO)'
+  'CS-Agent': 'Security Validation'
+}
+
+'App Container Runtime': {
+  shape: package
+  'Android SDK Runtime': {
+    'Generated App 1': { shape: component }
+    'Generated App 2': { shape: component }
+  }
+}
+
+'Marketplace System': {
+  shape: database
+  'IPFS': 'Decentralized App Storage'
+}
+
+'Natural Language Interface' -> 'On-Device SLM Engine': 'User Input'
+'On-Device SLM Engine' -> 'UI Grammar System (DSL)': 'Generates'
+'UI Grammar System (DSL)' -> 'Code Generation Pipeline': 'Input'
+'Code Generation Pipeline' -> 'VerifiMind-PEAS Safety Layer': 'Generated Code'
+'VerifiMind-PEAS Safety Layer' -> 'App Container Runtime': 'Validated APK'
+'App Container Runtime' -> 'Marketplace System': 'Share App'
+'
